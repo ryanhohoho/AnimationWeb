@@ -33,7 +33,7 @@ export function html(p) {
     ["YEAR", "2025 — present"],
     ["ROLE", "Junior Software Developer"],
     ["ORG", "Royal Canadian Mounted Police"],
-    ["TOOLS", "Typescript  ·  Python  ·  React   ·   G-code"]
+    ["TOOLS", "TypeScript  ·  Python  ·  React   ·   G-code"]
   ].map(([k, v]) => `
         <div><p class="t dim">${esc(k)}</p><p class="t body">${esc(v)}</p></div>`).join("");
 
@@ -46,8 +46,8 @@ export function html(p) {
     // and prints no paragraph for it.
     lead: "",
     notes: [
-      { k: "DELIVERED", v: "This application is used daily by the RCMP and has outputted over ten-thousand devices as of September 4th, 2026." },
-      { k: "THE HARD PART", v: "The company uses a proprietary industrial laser engraver with no direct access to G-code compatibility. I reverse-engineered the accepted file format and built an application to output files modified to our required specifications in extreme quantities." },
+      { k: "DELIVERED", v: "This application is used daily by the RCMP and has output engraving files for over ten thousand devices as of September 4th, 2026." },
+      { k: "THE HARD PART", v: "The company uses a proprietary industrial laser engraver with no G-code support. I reverse-engineered the file format it accepts and built an application that outputs files to our required specifications in large batches." },
       // THE DISCLOSURE, ON THE PAGE. Not only in a comment: this cell is where a
       // reader is told, and the page must never carry a real run without it.
       // The subtitle that said it a second time went with FIG. 1.
@@ -59,9 +59,9 @@ export function html(p) {
     // figure this sheet is about.
     body: `
     <p data-e="t-hx35" class="t body wide lead">What you saw above is the
-      original command-Line interface prototype
+      original command-line interface prototype
 
-      overlayed by the
+      overlaid by the
       current
       production
      
@@ -69,7 +69,7 @@ export function html(p) {
      
       numbers
      
-      from a generated datapool in our backend. Serial numbers are
+      from a generated data pool in our backend. Serial numbers are
      
      
  
