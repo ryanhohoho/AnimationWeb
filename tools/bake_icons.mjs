@@ -62,7 +62,9 @@ const CELLS = [
   // the confidential project: a padlock on the same kind of pixel grid as the
   // flower (src/site/padlock.js, rendered by tools/bake_padlock.mjs)
   { slug: "rcmp-encryption",  src: "tools/icons/icon-rcmp-encryption.png" },
-  { slug: "iclicker",         src: "tools/icons/icon-iclicker.jpg" }
+  { slug: "iclicker",         src: "tools/icons/icon-iclicker.jpg" },
+  // a microscope on the same pixel grid (tools/bake_microscope.mjs)
+  { slug: "dinocam",          src: "tools/icons/icon-dinocam.png" }
   // THERE IS NO "back" CELL ANY MORE. The back control was an arrow-shaped hole
   // and is now a disc of sky with a drawn arrow on top of it, because a hole
   // lives under the type and a control cannot. Nothing masks an arrow now, so
