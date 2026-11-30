@@ -114,7 +114,7 @@ export const PROJECTS = [
     sub: "a mac driver and capture app for a lab microscope camera · ubc",
     kind: "PYTHON · LIBUSB · OPENCV",
     year: "2026",
-    line: "Userspace USB driver and capture app for the Dino-Lite microscope cameras in a UBC biology lab. Now the regular way the lab's MacBooks use the camera.",
+    line: "Userspace USB driver and capture app for the Dino-Lite microscope cameras in a UBC biology lab. Standard capture tool on the lab's MacBooks.",
     skills: "PYTHON · LIBUSB · NUMPY · OPENCV · CTYPES · PYINSTALLER · PYTEST · GITHUB ACTIONS",
     // read off the camera's own captures (docs/images/capture-diatom.jpg in the
     // dinocam repo): the median of the counting field, and the median of the
