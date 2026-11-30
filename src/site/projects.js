@@ -100,6 +100,29 @@ export const PROJECTS = [
     ink: "#4FAEA6",    // his teal
     inkName: "BLUE&nbsp;+&nbsp;TEAL",
     inkWhy: "the system's own colour, used to describe the system"
+  },
+  {
+    // the lab microscope camera tool (../dinocam, github.com/ryanhohoho/dinocam).
+    // its page is the long case study (pages/dinocam.js). last in this list on
+    // purpose: the editor keys its card edits by position (li:nth-child in
+    // edits.css), so anything put above the other four moves their order and
+    // their crops onto the wrong cards. it is shown first by its own order:0
+    // line in edits.css
+    slug: "dinocam",
+    n: "05",
+    title: "DinoCam",
+    sub: "a mac driver and capture app for a lab microscope camera · ubc",
+    kind: "PYTHON · LIBUSB · OPENCV",
+    year: "2026",
+    line: "Userspace USB driver and capture app for the Dino-Lite microscope cameras in a UBC biology lab. Now the regular way the lab's MacBooks use the camera.",
+    skills: "PYTHON · LIBUSB · NUMPY · OPENCV · CTYPES · PYINSTALLER · PYTEST · GITHUB ACTIONS",
+    // read off the camera's own captures (docs/images/capture-diatom.jpg in the
+    // dinocam repo): the median of the counting field, and the median of the
+    // diatom chain's chloroplasts
+    inkA: "#46413E",   // the field
+    ink: "#A07248",    // the chloroplasts
+    inkName: "FIELD&nbsp;+&nbsp;OCHRE",
+    inkWhy: "the counting field and a diatom's chloroplasts, read off one of the camera's own captures"
   }
 ];
 

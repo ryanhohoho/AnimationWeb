@@ -63,6 +63,8 @@
 #doc[data-page="projects"] [data-e="cards-0frh"] > li:nth-child(3) > a:nth-child(1) > span:nth-child(1) .pcard-vid { object-position:49% 53%; }
 #doc[data-page="projects"] [data-e="cards-0frh"] > li:nth-child(3) > a:nth-child(1) > span:nth-child(2) > span:nth-child(1) { text-transform:none; }
 #doc[data-page="projects"] [data-e="cards-0frh"] > li:nth-child(4) { order:4; }
+#doc[data-page="projects"] [data-e="cards-0frh"] > li:nth-child(5) { order:0; }
+#doc[data-page="projects"] [data-e="cards-0frh"] > li:nth-child(5) > a:nth-child(1) > span:nth-child(2) > span:nth-child(1) { text-transform:none; }
 #doc[data-page="projects"] [data-e="deck-in-bdzo"] { translate:0px 10px; }
 
 /* @bp 860 */
