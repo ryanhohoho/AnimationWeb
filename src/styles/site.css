@@ -869,6 +869,87 @@ html[data-shiny="1"] .mew-hint > [data-hint="shiny"] { display:block; }
 .conf-photos { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap:1.4rem; }
 .sheet-in .conf-photos .fig { width:100%; }
 
+/* ── THE CASE STUDY SHEET (pages/dinocam.js) ──────────────────────────────
+   the long sheet. same column, same two sizes, same hairlines as the rcmp
+   sheet's row: what is new is the rhythm. each section is a label, a display
+   line and a few paragraphs, tighter inside than the column's own gap, so a
+   section reads as one thing and the column's gap reads as the break between
+   them. the diagrams are line work in the ink tokens, and they get their own
+   class names rather than leaning on svg defaults, so the editor's colour
+   tokens reach them. */
+.dc-title { text-transform:none; }
+/* the second plate carries on from the first, so it does not clear the nav
+   again. that clearance was a screen-high gap under the summary */
+.plate.deep > .sheet-in.dc { padding-top:0; }
+.t.body.dc-lead { font-size:15px; max-width:60ch; }
+.dc-links { display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:baseline; }
+.dc-links .link { letter-spacing:.12em; }
+.dc-links span { color:var(--n3); }
+/* a caption hangs off the thing above it: pulled up into the gap so it reads
+   as that figure's label and not as the start of the next block */
+.sheet-in > .dc-cap { margin-top:calc(clamp(1.6rem, 3.4vw, 2.8rem) * -1 + .7rem); }
+.dc-sec .dc-cap, .dc-pair .dc-cap { margin-top:-.4rem; }
+.t.dc-cap { font-weight:400; letter-spacing:.06em; text-transform:none; font-size:11.5px; }
+.dc-sum { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.2rem 2.4rem;
+          padding-top:1.3rem; border-top:1px solid var(--n4); }
+.dc-sum .t.body { max-width:none; font-size:13.5px; }
+.dc-sec { display:grid; gap:1.15rem; }
+.dc-sec > * { min-width:0; }
+.dc-h { max-width:24ch; margin-bottom:.2rem; }
+.t.body.dc-p { font-size:14px; max-width:64ch; line-height:1.85; }
+.dc-list > li.t.body { font-size:14px; max-width:64ch; }
+/* code is a machine talking, so it gets the terminal's face (see .term) */
+.dc-code { font-family:"PlexMono", ui-monospace, Menlo, monospace; font-size-adjust:none;
+           font-size:12px; line-height:1.7; white-space:pre; overflow-x:auto;
+           padding:1.1rem 1.3rem; max-width:100%; color:var(--ink);
+           background:color-mix(in srgb, var(--ink) 4%, var(--paper)); }
+.dc-code code { font:inherit; }
+.dc-fig { margin:0; width:100%; overflow-x:auto; }
+.dc-svg { display:block; width:100%; height:auto; overflow:visible; }
+.dc-svg.dc-narrow { display:none; }
+.dc-svg text { font-family:"Grotesque", ui-sans-serif, system-ui, sans-serif; }
+.dc-box rect, .dc-box-r { fill:none; stroke:var(--ink); stroke-width:1.2; }
+.dc-lbl text { fill:var(--ink); font-size:22px; font-weight:600; text-anchor:middle; }
+.dc-lbl .dc-sm { font-size:15px; font-weight:400; fill:var(--n3); }
+.dc-note text { fill:var(--n3); font-size:14px; text-anchor:middle; }
+.dc-note.dc-left text, .dc-lbl.dc-left text { text-anchor:start; }
+.dc-note.dc-right text { text-anchor:end; }
+.dc-wire path, .dc-arrow path { fill:none; stroke:var(--ink); stroke-width:1.2; }
+.dc-tick path { stroke:var(--n4); stroke-width:1; }
+.dc-pk { fill:none; stroke:var(--n3); stroke-width:1; }
+.dc-pk-h { fill:var(--ink-a); stroke:var(--ink-a); }
+.dc-pk-x { stroke:var(--n4); stroke-dasharray:4 3; }
+.dc-fb { fill:none; stroke:var(--n3); stroke-width:1; }
+.dc-fb-fill { fill:color-mix(in srgb, var(--ink-a) 16%, var(--paper)); }
+.dc-grid { stroke:var(--n4); stroke-width:1; }
+.dc-ax { fill:var(--n3); font-size:13px; text-anchor:end; }
+.dc-ax.dc-mid { text-anchor:middle; }
+.dc-before { fill:none; stroke:var(--n3); stroke-width:2; stroke-dasharray:7 6; }
+.dc-after { fill:none; stroke:var(--ink-a); stroke-width:2.6; stroke-linejoin:round; }
+.dc-bar-before { fill:var(--n4); }
+.dc-bar-after { fill:var(--ink-a); }
+/* before is 1.25 wide, after is 2.5, so 1fr 2fr lands both at one height */
+.dc-pair { display:grid; grid-template-columns:1fr 2fr; gap:1.4rem; align-items:start; }
+.dc-pair > div { display:grid; gap:1.15rem; }
+.dc-grid4 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.sheet-in .dc-pair .fig, .sheet-in .dc-grid4 .fig { width:100%; }
+.dc-tools { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap:1.3rem 2.4rem; }
+.dc-tools .t.body { max-width:none; font-size:13.5px; }
+@media (max-width:860px){
+  .dc-sum { grid-template-columns:1fr; }
+  .dc-pair { grid-template-columns:1fr; }
+}
+/* on a phone a 960-wide drawing would set its words at 5 px, so the narrow
+   drawing of each diagram takes its place. capped so a small tablet does not
+   blow it up to twice the type size */
+@media (max-width:700px){
+  .dc-svg.dc-wide { display:none; }
+  .dc-svg.dc-narrow { display:block; max-width:440px; }
+}
+@media (max-width:560px){
+  .dc-grid4 { grid-template-columns:1fr; }
+}
+
 /* ── THE PHOTOS CARD (pages/deck.js, site/photos.js, site/photolayout.js) ────
    The card body is as wide as the SHEET, not the column: the photography is a
    justified block in the middle of it (960 design px, the deck's own column) and
