@@ -43,7 +43,7 @@ export function html(p) {
     ["YEAR", "2025 — present"],
     ["ROLE", "Junior Software Developer"],
     ["ORG", "Royal Canadian Mounted Police"],
-    ["TOOLS", "C  · C++  ·  Powershell   ·  Other"]
+    ["TOOLS", "C  · C++  ·  PowerShell   ·  Other"]
   ].map(([k, v]) => `
         <div><p class="t dim">${esc(k)}</p><p class="t body">${esc(v)}</p></div>`).join("");
 
@@ -53,7 +53,7 @@ export function html(p) {
       <div class="conf-meta">${meta}
       </div>
       ${capture({ id: "rcmp-encryption-1", ratio: "1.7778", alt: "The encryption station." })}`,
-    lead: "Complete redesign of RCMP private encryption architecture. \nAutomatic encryption and formatting of storage devices.\nComplete manipulatability of software encryption protocol and format through a Command-Line interface.",
+    lead: "Complete redesign of RCMP private encryption architecture. \nAutomatic encryption and formatting of storage devices.\nFull control of the software encryption protocol and drive format through a command-line interface.",
 
     body: `
       <div class="conf-sec">
@@ -79,7 +79,7 @@ export function html(p) {
       </div>`,
 
     notes: [
-      { k: "STATUS", v: "Processed over two-thousand devices as of September 7th, 2026." },
+      { k: "STATUS", v: "Processed over two thousand devices as of September 7th, 2026." },
       { k: "DISCLOSURE", v: "The architecture, its keys and its procedures are confidential. Please email me for further information about this project." }
     ]
   });
