@@ -21,6 +21,7 @@
 // other sheet.
 
 import { capture } from "../media.js";
+import { PATH_SVG, PATH_SVG_N, FRAME_SVG, FRAME_SVG_N, CPU_SVG, CPU_SVG_N, MEM_SVG, MEM_SVG_N } from "./dinocam-figures.js";
 
 const esc = (v) => String(v ?? "")
   .replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -33,174 +34,11 @@ const GUIDE = `${REPO}/blob/main/docs/user-guide.md`;
 // escaped here so the excerpts can be pasted from the source as they are
 const code = (src) => `<pre class="dc-code" data-noswipe><code>${esc(src.trim())}</code></pre>`;
 
-// ── the diagrams ────────────────────────────────────────────────────────────
-// drawn, not pictured: boxes and leader lines in the ink tokens, the site's own
-// annotation register. viewBox units, so they scale with the column. each one
-// also has a narrow drawing for the phone (the _N ones), stacked instead of side
-// by side, because a 960 wide drawing squeezed onto a phone sets its words at
-// 5 px. css shows one of the two.
-
-const PATH_SVG = `
-<svg class="dc-svg dc-wide" viewBox="0 70 960 180" role="img" aria-labelledby="dc-path-t">
-  <title id="dc-path-t">The signal path: the MacBook talks USB to the SN9C20x bridge chip, which talks I2C to the MT9M111 image sensor.</title>
-  <g class="dc-box"><rect x="10" y="80" width="210" height="96"/><rect x="375" y="80" width="210" height="96"/><rect x="740" y="80" width="210" height="96"/></g>
-  <g class="dc-lbl">
-    <text x="115" y="122">MacBook</text><text x="115" y="148" class="dc-sm">DinoCam + libusb</text>
-    <text x="480" y="122">SN9C20x bridge</text><text x="480" y="148" class="dc-sm">registers 0x1000+</text>
-    <text x="845" y="122">MT9M111 sensor</text><text x="845" y="148" class="dc-sm">1280 × 1024 Bayer</text>
-  </g>
-  <g class="dc-wire"><path d="M220 108 H375"/><path d="M375 148 H220"/><path d="M585 128 H740"/></g>
-  <g class="dc-arrow"><path d="M365 102 L375 108 L365 114"/><path d="M230 142 L220 148 L230 154"/><path d="M730 122 L740 128 L730 134"/></g>
-  <!-- each note sits in the gap between two boxes, two short lines so none runs into a box -->
-  <g class="dc-note">
-    <text x="297" y="96">control transfers</text>
-    <text x="297" y="170">isochronous video</text><text x="297" y="188">endpoint 0x81</text>
-    <text x="662" y="116">I2C, 8 byte rows</text><text x="662" y="150">via register 0x10C0</text>
-  </g>
-  <g class="dc-tick"><path d="M115 176 V214"/><path d="M480 176 V214"/><path d="M845 176 V214"/></g>
-  <g class="dc-note dc-left">
-    <text x="123" y="232">vendor 0xA168, product 0x0614</text>
-    <text x="488" y="232">ported from linux gspca/sn9c20x.c</text>
-    <text x="853" y="232">chip id 0x143A</text>
-  </g>
-</svg>`;
-
-// one frame, as it arrives: packets, a header that starts it, a buffer that fills
-const FRAME_SVG = (() => {
-  // the packet strip: a header packet, data packets, one bad packet that is
-  // skipped, and the next header that closes the frame
-  const kinds = ["h", "d", "d", "d", "x", "d", "d", "d", "d", "d", "h"];
-  const cells = kinds.map((k, i) =>
-    `<rect class="dc-pk dc-pk-${k}" x="${10 + i * 62}" y="40" width="54" height="40"/>`).join("");
-  return `
-<svg class="dc-svg dc-wide" viewBox="0 0 960 300" role="img" aria-labelledby="dc-frame-t">
-  <title id="dc-frame-t">How one frame is assembled: a packet starting with the header begins a frame, data packets are copied into one buffer, a packet with a bad status is skipped, and the next header closes the frame and sends it to the viewer.</title>
-  ${cells}
-  <g class="dc-note dc-left">
-    <text x="10" y="26">isochronous packets, up to 3072 bytes each</text>
-    <text x="10" y="106">header</text>
-    <text x="258" y="106">bad status, skipped</text>
-    <text x="630" y="106">next header closes the frame</text>
-  </g>
-  <g class="dc-tick"><path d="M37 80 V92"/><path d="M285 80 V92"/><path d="M657 80 V92"/></g>
-  <g class="dc-wire"><path d="M90 120 V170"/><path d="M500 120 V170"/></g>
-  <g class="dc-arrow"><path d="M84 162 L90 172 L96 162"/><path d="M494 162 L500 172 L506 162"/></g>
-  <rect class="dc-fb" x="10" y="180" width="640" height="56"/>
-  <rect class="dc-fb-fill" x="10" y="180" width="560" height="56"/>
-  <g class="dc-note dc-left">
-    <text x="10" y="262">one preallocated frame buffer, filled in place</text>
-    <text x="10" y="284">a full size frame always arrives one row short, so the last row is repeated</text>
-  </g>
-  <g class="dc-wire"><path d="M650 208 H780"/></g>
-  <g class="dc-arrow"><path d="M770 202 L780 208 L770 214"/></g>
-  <rect class="dc-box-r" x="790" y="180" width="160" height="56"/>
-  <g class="dc-lbl"><text x="870" y="214">viewer</text></g>
-  <g class="dc-note dc-right"><text x="950" y="262">a queue that holds one frame,</text><text x="950" y="284">so the preview never lags</text></g>
-</svg>`;
-})();
-
-// ── the same four, narrow ───────────────────────────────────────────────────
-// 400 units wide, so the words land at about 12 px on a phone
-
-const PATH_SVG_N = `
-<svg class="dc-svg dc-narrow" viewBox="0 0 400 520" role="img" aria-labelledby="dc-path-tn">
-  <title id="dc-path-tn">The signal path: the MacBook talks USB to the SN9C20x bridge chip, which talks I2C to the MT9M111 image sensor.</title>
-  <g class="dc-box"><rect x="10" y="10" width="380" height="100"/><rect x="10" y="210" width="380" height="100"/><rect x="10" y="410" width="380" height="100"/></g>
-  <g class="dc-lbl">
-    <text x="200" y="46">MacBook</text><text x="200" y="70" class="dc-sm">DinoCam + libusb</text>
-    <text x="200" y="246">SN9C20x bridge</text><text x="200" y="270" class="dc-sm">registers 0x1000+</text>
-    <text x="200" y="446">MT9M111 sensor</text><text x="200" y="470" class="dc-sm">1280 × 1024 Bayer</text>
-  </g>
-  <g class="dc-note">
-    <text x="200" y="94">vendor 0xA168, product 0x0614</text>
-    <text x="200" y="294">ported from linux gspca/sn9c20x.c</text>
-    <text x="200" y="494">chip id 0x143A</text>
-  </g>
-  <g class="dc-wire"><path d="M150 110 V210"/><path d="M250 210 V110"/><path d="M200 310 V410"/></g>
-  <g class="dc-arrow"><path d="M144 200 L150 210 L156 200"/><path d="M244 120 L250 110 L256 120"/><path d="M194 400 L200 410 L206 400"/></g>
-  <g class="dc-note dc-right"><text x="138" y="164">control transfers</text></g>
-  <g class="dc-note dc-left">
-    <text x="262" y="156">isochronous video</text><text x="262" y="174">endpoint 0x81</text>
-    <text x="212" y="356">I2C, 8 byte rows</text><text x="212" y="374">via register 0x10C0</text>
-  </g>
-</svg>`;
-
-const FRAME_SVG_N = (() => {
-  const kinds = ["h", "d", "d", "d", "x", "d", "d", "d", "d", "d", "h"];
-  const cells = kinds.map((k, i) =>
-    `<rect class="dc-pk dc-pk-${k}" x="${10 + i * 34}" y="40" width="30" height="30"/>`).join("");
-  return `
-<svg class="dc-svg dc-narrow" viewBox="0 0 400 430" role="img" aria-labelledby="dc-frame-tn">
-  <title id="dc-frame-tn">How one frame is assembled: a packet starting with the header begins a frame, data packets are copied into one buffer, a packet with a bad status is skipped, and the next header closes the frame and sends it to the viewer.</title>
-  ${cells}
-  <g class="dc-note dc-left">
-    <text x="10" y="26">isochronous packets, up to 3072 bytes each</text>
-    <text x="10" y="94">header</text>
-    <text x="146" y="94">bad status, skipped</text>
-  </g>
-  <g class="dc-note dc-right"><text x="380" y="116">next header closes the frame</text></g>
-  <g class="dc-tick"><path d="M25 70 V80"/><path d="M161 70 V80"/><path d="M365 70 V100"/></g>
-  <g class="dc-wire"><path d="M60 126 V166"/><path d="M260 126 V166"/></g>
-  <g class="dc-arrow"><path d="M54 158 L60 168 L66 158"/><path d="M254 158 L260 168 L266 158"/></g>
-  <rect class="dc-fb" x="10" y="176" width="380" height="44"/>
-  <rect class="dc-fb-fill" x="10" y="176" width="330" height="44"/>
-  <g class="dc-note dc-left">
-    <text x="10" y="242">one preallocated frame buffer, filled in place</text>
-    <text x="10" y="262">a full size frame always arrives one row short,</text>
-    <text x="10" y="280">so the last row is repeated</text>
-  </g>
-  <g class="dc-wire"><path d="M365 220 V320"/></g>
-  <g class="dc-arrow"><path d="M359 312 L365 322 L371 312"/></g>
-  <rect class="dc-box-r" x="290" y="330" width="100" height="46"/>
-  <g class="dc-lbl"><text x="340" y="360">viewer</text></g>
-  <g class="dc-note dc-right"><text x="390" y="402">a queue that holds one frame,</text><text x="390" y="420">so the preview never lags</text></g>
-</svg>`;
-})();
-
-// memory over a run, before and after the fix. the after line is the soak test
-// itself (one sample every 30 s for 5 minutes), the before line is the leak as
-// it was measured over its first minute. same axes, so the after line lying on
-// the floor is the point
-const memSvg = (narrow) => {
-  const W = narrow ? 320 : 880, H = narrow ? 200 : 220, X0 = narrow ? 50 : 60, Y0 = narrow ? 30 : 20, T = 300, M = 6000;
-  const x = (t) => X0 + (t / T) * W, y = (mb) => Y0 + H - (mb / M) * H;
-  const after = [68, 63, 63, 63, 63, 63, 77, 64, 64, 64, 63];
-  const pts = after.map((mb, i) => `${x(i * 30).toFixed(1)},${y(mb).toFixed(1)}`).join(" ");
-  const grid = [0, 2000, 4000, 6000].map((mb) =>
-    `<path class="dc-grid" d="M${X0} ${y(mb)} H${X0 + W}"/><text class="dc-ax" x="${X0 - 10}" y="${y(mb) + 4}">${mb / 1000} GB</text>`).join("");
-  const ticks = [0, 60, 120, 180, 240, 300].map((t) =>
-    `<text class="dc-ax dc-mid" x="${x(t)}" y="${Y0 + H + 22}">${t / 60} min</text>`).join("");
-  return `
-<svg class="dc-svg ${narrow ? "dc-narrow" : "dc-wide"}" viewBox="0 0 ${narrow ? 400 : 960} ${narrow ? 270 : 280}" role="img" aria-labelledby="dc-mem-t${narrow ? "n" : ""}">
-  <title id="dc-mem-t${narrow ? "n" : ""}">Memory use over five minutes. Before the fix it climbed to about 5 GB in the first minute. After the fix it stayed between 63 and 77 MB for the whole run.</title>
-  ${grid}${ticks}
-  <path class="dc-before" d="M${x(0)} ${y(68)} L${x(60)} ${y(5100)}"/>
-  <polyline class="dc-after" points="${pts}"/>
-  <g class="dc-note dc-left">
-    <text x="${x(64)}" y="${y(5100) + 4}">before, about 84 MB a second</text>
-    <text x="${narrow ? X0 + 24 : x(170)}" y="${y(63) - 14}">after, flat between 63 and 77 MB</text>
-  </g>
-</svg>`;
-};
-const MEM_SVG = memSvg(false), MEM_SVG_N = memSvg(true);
-
-// cpu share of one core, first working version against now
-const CPU_SVG = `
-<svg class="dc-svg dc-wide" viewBox="0 0 960 150" role="img" aria-labelledby="dc-cpu-t">
-  <title id="dc-cpu-t">CPU use of one core: 42% for the first working version, 21% after the changes.</title>
-  <g class="dc-note dc-left"><text x="10" y="40">first working version</text><text x="10" y="110">now</text></g>
-  <rect class="dc-bar-before" x="250" y="20" width="${(42 / 50) * 640}" height="30"/>
-  <rect class="dc-bar-after" x="250" y="90" width="${(21 / 50) * 640}" height="30"/>
-  <g class="dc-lbl dc-left"><text x="${250 + (42 / 50) * 640 + 14}" y="42">42%</text><text x="${250 + (21 / 50) * 640 + 14}" y="112">21%</text></g>
-</svg>`;
-const CPU_SVG_N = `
-<svg class="dc-svg dc-narrow" viewBox="0 0 400 150" role="img" aria-labelledby="dc-cpu-tn">
-  <title id="dc-cpu-tn">CPU use of one core: 42% for the first working version, 21% after the changes.</title>
-  <g class="dc-note dc-left"><text x="10" y="22">first working version</text><text x="10" y="94">now</text></g>
-  <rect class="dc-bar-before" x="10" y="32" width="${(42 / 50) * 300}" height="26"/>
-  <rect class="dc-bar-after" x="10" y="104" width="${(21 / 50) * 300}" height="26"/>
-  <g class="dc-lbl dc-left"><text x="${10 + (42 / 50) * 300 + 12}" y="53">42%</text><text x="${10 + (21 / 50) * 300 + 12}" y="125">21%</text></g>
-</svg>`;
+// ── the figures ─────────────────────────────────────────────────────────────
+// drawn as journal figures by tools/figures/dinocam_figures.py (matplotlib),
+// each one twice: double column for desktop, single column for a phone. css
+// shows one of the two. the svgs keep real text and use the ink tokens, and
+// the caption under each one is what a screen reader gets
 
 export function html(p) {
   const meta = [
@@ -245,7 +83,7 @@ export function html(p) {
         <h2 class="d sm dc-h">two chips + kernel driver</h2>
         <p class="t body dc-p">The USB descriptors only gave a vendor and product id (a168:0614). I opened the device with libusb and read the image sensor's chip id register over the camera's internal I2C bus, which returned 0x143A (a Micron MT9M111). Together with the vendor id, this identified a Sonix SN9C20x bridge chip between the sensor and the USB port.</p>
         <p class="t body dc-p">Linux already supports this exact pair in its gspca driver (sn9c20x.c). Instead of reverse engineering an undocumented protocol, I ported the parts this camera needs into a Python userspace driver running on macOS through libusb, with no kernel extension to install.</p>
-        <figure class="dc-fig" data-noswipe>${PATH_SVG}${PATH_SVG_N}</figure>
+        <figure class="dc-fig" data-noswipe>${PATH_SVG}${PATH_SVG_N}<figcaption class="t dim dc-cap">Fig. 1 | Signal path. DinoCam talks to the SN9C20x bridge over USB, and to the MT9M111 sensor through the bridge's I2C register.</figcaption></figure>
         <p class="t body dc-p">Bridge registers are read and written with vendor control transfers. Sensor registers are only reachable through the bridge, with each write sent as an 8-byte I2C row to bridge register 0x10C0 and the same register polled until the bridge reports an acknowledgement.</p>
         ${code(`
 def i2c_w2(self, reg, val):
@@ -266,7 +104,7 @@ def _i2c(self, row):
         <p class="t dim dc-k">03 · readable output</p>
         <h2 class="d sm dc-h">isochronous frame assembly</h2>
         <p class="t body dc-p">Video arrives over an isochronous endpoint as a constant stream of packets, about 8,000 per second. DinoCam keeps six transfers of 64 packets queued to keep the bus saturated, then assembles frames from the incoming packets.</p>
-        <figure class="dc-fig" data-noswipe>${FRAME_SVG}${FRAME_SVG_N}</figure>
+        <figure class="dc-fig" data-noswipe>${FRAME_SVG}${FRAME_SVG_N}<figcaption class="t dim dc-cap">Fig. 2 | Frame assembly. A header packet starts each frame, data packets fill one preallocated buffer, and the newest finished frame replaces the one in the queue.</figcaption></figure>
         <p class="t body dc-p">At full resolution the bridge only sends raw Bayer data, where each pixel records one of red, green or blue, requiring demosaicing on the Mac. I rendered the same frame in all four possible Bayer orders, and only RG produced a white ruler on a white backlight.</p>
         ${capture({ id: "dinocam-bayer", ratio: "1.2500", alt: "The same raw frame of a microscope ruler demosaiced in the four Bayer orders RG, BG, GR and GB. Only RG shows a neutral white background.", e: "fig-dc-bayer" })}
         <p class="t dim dc-cap">One raw frame demosaiced in all four Bayer orders, with RG as the correct order</p>
@@ -306,7 +144,7 @@ def set_gamma_linear(self):
         <p class="t dim dc-k">06 · performance</p>
         <h2 class="d sm dc-h">cpu usage from 42% to 21%</h2>
         <p class="t body dc-p">The first working version used 42% of a CPU core and fell behind the camera. Profiling showed most of that time going to overhead outside the image pipeline.</p>
-        <figure class="dc-fig" data-noswipe>${CPU_SVG}${CPU_SVG_N}</figure>
+        <figure class="dc-fig" data-noswipe>${CPU_SVG}${CPU_SVG_N}<figcaption class="t dim dc-cap">Fig. 3 | CPU usage. a, CPU share of one core before and after each change, measured on an M2. b, Gray world white balance cost per 1280x1024 frame.</figcaption></figure>
         <ul class="conf-list dc-list">
           <li class="t body">OpenCV's thread pool spinning between frames. Limiting it to one thread reduced the app from 34% to 22% alone.</li>
           <li class="t body">White balance through a lookup table, from 15 ms to 1.3 ms per frame.</li>
@@ -320,7 +158,7 @@ def set_gamma_linear(self):
         <p class="t dim dc-k">07 · memory leak</p>
         <h2 class="d sm dc-h">objective-c autorelease pools</h2>
         <p class="t body dc-p">On another MacBook the app grew to around 80 GB of memory in 20 minutes, until the system ran out. The cause was OpenCV's Cocoa window backend. Calls that ask for the window size create temporary Core Graphics objects that are only released when an Objective-C autorelease pool drains, leading to a memory leak of about 3 MB per call, or roughly 84 MB/s, since the Python main loop runs outside a Cocoa run loop that would drain the pool.</p>
-        <figure class="dc-fig" data-noswipe>${MEM_SVG}${MEM_SVG_N}</figure>
+        <figure class="dc-fig" data-noswipe>${MEM_SVG}${MEM_SVG_N}<figcaption class="t dim dc-cap">Fig. 4 | Resident memory over a 5-minute run, log scale. The fixed build was sampled every 30 s. The dashed line is the measured 84 MB/s leak rate of the build before the fix.</figcaption></figure>
         <p class="t body dc-p">DinoCam now pushes and pops its own autorelease pool every frame through the Objective-C runtime (using ctypes), and only queries the window size twice per second. A five-minute run after the fix stayed flat between 63 and 77 MB.</p>
         ${code(`
 _objc = ctypes.CDLL("/usr/lib/libobjc.A.dylib")

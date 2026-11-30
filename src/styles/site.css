@@ -874,9 +874,8 @@ html[data-shiny="1"] .mew-hint > [data-hint="shiny"] { display:block; }
    sheet's row: what is new is the rhythm. each section is a label, a display
    line and a few paragraphs, tighter inside than the column's own gap, so a
    section reads as one thing and the column's gap reads as the break between
-   them. the diagrams are line work in the ink tokens, and they get their own
-   class names rather than leaning on svg defaults, so the editor's colour
-   tokens reach them. */
+   them. the figures are journal style svgs from tools/figures/dinocam_figures.py,
+   with the ink hexes swapped for the colour tokens so the editor reaches them. */
 .dc-title { text-transform:none; }
 /* the second plate carries on from the first, so it does not clear the nav
    again. that clearance was a screen-high gap under the summary */
@@ -907,27 +906,8 @@ html[data-shiny="1"] .mew-hint > [data-hint="shiny"] { display:block; }
 .dc-fig { margin:0; width:100%; overflow-x:auto; }
 .dc-svg { display:block; width:100%; height:auto; overflow:visible; }
 .dc-svg.dc-narrow { display:none; }
-.dc-svg text { font-family:"Grotesque", ui-sans-serif, system-ui, sans-serif; }
-.dc-box rect, .dc-box-r { fill:none; stroke:var(--ink); stroke-width:1.2; }
-.dc-lbl text { fill:var(--ink); font-size:22px; font-weight:600; text-anchor:middle; }
-.dc-lbl .dc-sm { font-size:15px; font-weight:400; fill:var(--n3); }
-.dc-note text { fill:var(--n3); font-size:14px; text-anchor:middle; }
-.dc-note.dc-left text, .dc-lbl.dc-left text { text-anchor:start; }
-.dc-note.dc-right text { text-anchor:end; }
-.dc-wire path, .dc-arrow path { fill:none; stroke:var(--ink); stroke-width:1.2; }
-.dc-tick path { stroke:var(--n4); stroke-width:1; }
-.dc-pk { fill:none; stroke:var(--n3); stroke-width:1; }
-.dc-pk-h { fill:var(--ink-a); stroke:var(--ink-a); }
-.dc-pk-x { stroke:var(--n4); stroke-dasharray:4 3; }
-.dc-fb { fill:none; stroke:var(--n3); stroke-width:1; }
-.dc-fb-fill { fill:color-mix(in srgb, var(--ink-a) 16%, var(--paper)); }
-.dc-grid { stroke:var(--n4); stroke-width:1; }
-.dc-ax { fill:var(--n3); font-size:13px; text-anchor:end; }
-.dc-ax.dc-mid { text-anchor:middle; }
-.dc-before { fill:none; stroke:var(--n3); stroke-width:2; stroke-dasharray:7 6; }
-.dc-after { fill:none; stroke:var(--ink-a); stroke-width:2.6; stroke-linejoin:round; }
-.dc-bar-before { fill:var(--n4); }
-.dc-bar-after { fill:var(--ink-a); }
+/* captions sit under their figure like a journal's, set to the reading measure */
+.dc-fig .dc-cap { display:block; margin-top:.7rem; max-width:64ch; line-height:1.6; }
 /* before is 1.25 wide, after is 2.5, so 1fr 2fr lands both at one height */
 .dc-pair { display:grid; grid-template-columns:1fr 2fr; gap:1.4rem; align-items:start; }
 .dc-pair > div { display:grid; gap:1.15rem; }
