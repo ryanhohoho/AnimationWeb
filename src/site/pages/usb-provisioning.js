@@ -58,7 +58,7 @@ export function html(p) {
     // -- stood here and was removed as the outdated demo; FIG. 2 above is the
     // figure this sheet is about.
     body: `
-    <p data-e="t-hx35" class="t body wide lead">What you saw above is the
+    <p data-e="t-hx35" class="t body wide lead">The figure above shows the
       original command-line interface prototype
 
       overlaid by the

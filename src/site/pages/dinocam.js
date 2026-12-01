@@ -135,7 +135,7 @@ def set_gamma_linear(self):
       <div class="dc-sec">
         <p class="t dim dc-k">05 · accurate colour</p>
         <h2 class="d sm dc-h">auto exposure + gray world white balance</h2>
-        <p class="t body dc-p">With the sensor's default auto exposure target, the picture was much darker than the view through the eyepiece. DinoCam raises the target on start, and you can adjust it further with the + and - hotkeys. For white balance, I scale the red, green and blue channels until their averages match (the gray world method). Since this assumes the scene is neutral on average, the lab guide has students set it on an empty, backlit slide. A view full of green algae would otherwise get corrected towards grey.</p>
+        <p class="t body dc-p">With the sensor's default auto exposure target, the picture was much darker than the view through the eyepiece. DinoCam raises the target on start. Users can adjust it further with the + and - hotkeys. For white balance, I scale the red, green and blue channels until their averages match (the gray world method). Since this assumes the scene is neutral on average, the lab guide has students set it on an empty, backlit slide. A view full of green algae would otherwise get corrected towards grey.</p>
         <p class="t body dc-p">I apply the correction with a per-channel lookup table instead of floating point maths on every pixel. This cut its cost from about 15 ms to 1.3 ms per frame.</p>
       </div>
 

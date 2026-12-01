@@ -69,7 +69,7 @@ export function html(p) {
         <div class="conf-lock-badge">${padlockSvg("conf-lock-mark")}</div>
         <div class="conf-lock-t">
           <p class="t body conf-lock-h">This work is confidential.</p>
-          <p class="t body conf-lock-s"><span>Please</span> <a class="link" href="${esc(MAIL)}">email me</a> <span>if you'd like to chat!</span></p>
+          <p class="t body conf-lock-s"><span>Please</span> <a class="link" href="${esc(MAIL)}">email me</a> <span>to chat about it!</span></p>
         </div>
       </div>
 

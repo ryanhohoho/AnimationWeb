@@ -68,7 +68,7 @@ export function html(p) {
       <h1 data-e="d-gl0" class="d sheet-h dc-title">grid<em>lock</em></h1>
       <div class="conf-meta">${meta}
       </div>
-      <p data-e="t-gl-lead" class="t body lead dc-lead">Live position tracking for hand counts on a counting chamber. gridlock finds the chamber's ruled lines in the microscope camera picture and uses them to label the square in view as you move the stage by hand. Each organism you click is saved at its position on the chamber, so clicking it again from another view does nothing. When you finish, gridlock gives the density per mL with an exact Poisson interval.</p>
+      <p data-e="t-gl-lead" class="t body lead dc-lead">Live position tracking for hand counts on a counting chamber. gridlock finds the chamber's ruled lines in the microscope camera picture and uses them to label the square in view as the user moves the stage by hand. Each clicked organism is saved at its position on the chamber, so clicking it again from another view does nothing. When the count is finished, gridlock gives the density per mL with an exact Poisson interval.</p>
       <p class="t dc-links"><a class="link" href="${REPO}" target="_blank" rel="noopener noreferrer">Source on GitHub</a><span aria-hidden="true">·</span><a class="link" href="${GUIDE}" target="_blank" rel="noopener noreferrer">User guide</a></p>
       ${capture({ id: "gridlock-hero", ratio: "1.7865", alt: "The gridlock window over a Fuchs-Rosenthal chamber. The live view shows square B3 outlined on the ruled lines with two marked cells, and a map of the 16 by 16 grid on the right with the square counted in green.", e: "fig-gl-hero" })}
       <p class="t dim dc-cap">gridlock on a real Fuchs-Rosenthal capture, with square B3 counted</p>
@@ -87,8 +87,8 @@ export function html(p) {
       <div class="dc-sec">
         <p class="t dim dc-k">01 · problem</p>
         <h2 class="d sm dc-h">manual position tracking on counting chambers</h2>
-        <p class="t body dc-p">The lab was previously counting protists from water samples on a Fuchs-Rosenthal chamber (a 4 x 4 mm grid of 256 squares of 250 µm, 0.2 mm deep). At 10x, the camera only shows two to three identical squares at a time. While turning the stage knobs, you have to remember which square is in view, which squares are done, and which cells you already counted in the last view.</p>
-        <p class="t body dc-p">If you lose track of the current square, you can skip a square or count one twice, which changes the area the density is calculated from. Cells near the edge of the view are also easy to count again after moving the stage, as they appear in both views. Additionally, picking squares at random by hand during a count is difficult, even though the counting statistics assume it.</p>
+        <p class="t body dc-p">The lab was previously counting protists from water samples on a Fuchs-Rosenthal chamber (a 4 x 4 mm grid of 256 squares of 250 µm, 0.2 mm deep). At 10x, the camera only shows two to three identical squares at a time. While turning the stage knobs, the user has to remember which square is in view, which squares are done, and which cells were already counted in the last view.</p>
+        <p class="t body dc-p">If the user loses track of the current square, they can skip a square or count one twice, which changes the area the density is calculated from. Cells near the edge of the view are also easy to count again after moving the stage, as they appear in both views. Additionally, picking squares at random by hand during a count is difficult, even though the counting statistics assume it.</p>
       </div>
 
       <div class="dc-sec">
@@ -100,7 +100,7 @@ export function html(p) {
       <div class="dc-sec">
         <p class="t dim dc-k">03 · position reference</p>
         <h2 class="d sm dc-h">ruled grid as an absolute reference</h2>
-        <p class="t body dc-p">I used the chamber's ruled lines as the position reference, since they are spaced at an exact known pitch and cross at 90°. When a line is in view, its position in the picture gives the position inside the current square with no drift. However, it cannot tell which square you are on, as every square looks the same. To count whole squares, gridlock measures the motion between frames and adds it up. On every frame with a clear line, the line position then corrects the position inside the square. This resets the motion error, as long as it stays under half a square between corrections. At 10x there are always at least two lines in view, so tracking only drops out when a fast move blurs the lines.</p>
+        <p class="t body dc-p">I used the chamber's ruled lines as the position reference, since they are spaced at an exact known pitch and cross at 90°. When a line is in view, its position in the picture gives the position inside the current square with no drift. However, it cannot tell which square is in view, as every square looks the same. To count whole squares, gridlock measures the motion between frames and adds it up. On every frame with a clear line, the line position then corrects the position inside the square. This resets the motion error, as long as it stays under half a square between corrections. At 10x there are always at least two lines in view, so tracking only drops out when a fast move blurs the lines.</p>
       </div>
 
       <div class="dc-sec">
@@ -141,8 +141,8 @@ for k, fix in enumerate(fixes):
       <div class="dc-sec">
         <p class="t dim dc-k">07 · counting</p>
         <h2 class="d sm dc-h">touching-line rule + mark deduplication</h2>
-        <p class="t body dc-p">You type the label of the starting square once (C12 is row C, column 12). After that, every click is saved as a mark at its position on the chamber in µm. The marks stay on the organisms while the view moves. If you click within 6 µm of an existing mark of the same kind, gridlock ignores the click, so the same cell cannot be counted again from the next view.</p>
-        <p class="t body dc-p">For cells on a line, I used the usual hemocytometer rule. A cell touching the top or left line counts for that square. If it touches the bottom or right line, it counts for the next square. Half-counted squares are left out of the density until you mark them as done. Each mark, finished square and capture is saved to CSV immediately. You can reopen a session folder later to continue the count.</p>
+        <p class="t body dc-p">The user types the label of the starting square once (C12 is row C, column 12). After that, every click is saved as a mark at its position on the chamber in µm. The marks stay on the organisms while the view moves. A click within 6 µm of an existing mark of the same kind is ignored, so the same cell cannot be counted again from the next view.</p>
+        <p class="t body dc-p">For cells on a line, I used the usual hemocytometer rule. A cell touching the top or left line counts for that square. If it touches the bottom or right line, it counts for the next square. Half-counted squares are left out of the density until the user marks them as done. Each mark, finished square and capture is saved to CSV immediately, and a session folder can be reopened later to continue the count.</p>
       </div>
 
       <div class="dc-sec">
@@ -151,7 +151,7 @@ for k, fix in enumerate(fixes):
         <p class="t body dc-p">For the confidence interval, I used the exact Garwood interval for a Poisson mean. I solve it with the regularized incomplete gamma function and bisection to avoid a SciPy dependency, and checked it against SciPy to within 1e-3 in the tests. If the cells are clumped, the Poisson interval comes out too narrow. To detect this, the report includes an index of dispersion test on the per-square counts.</p>
         ${capture({ id: "gridlock-fields", ratio: "1.7865", alt: "gridlock running a plan of random 450 µm fields on the simulator. A yellow frame marks the third field with four marked cells inside, and the map shows the plan's eight fields with two counted.", e: "fig-gl-fields" })}
         <p class="t dim dc-cap">A plan of eight random 450 µm fields on the simulator, with the third field framed in yellow</p>
-        <p class="t body dc-p">You can ask gridlock for random squares or non-overlapping fields, picked from a seed it prints at the start. Running it with the same seed gives the same plan, so a count can be repeated or checked later. During the count, the window shows directions to the next target and turns the cross green once you reach it.</p>
+        <p class="t body dc-p">For random sampling, gridlock picks squares or non-overlapping fields from a seed it prints at the start. Running it with the same seed gives the same plan, so a count can be repeated or checked later. During the count, the window shows directions to the next target and turns the cross green once the user reaches it.</p>
       </div>
 
       <div class="dc-sec">
