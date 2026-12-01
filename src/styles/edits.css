@@ -123,6 +123,8 @@
 /* @hide d */
 @media (min-width:861px) {
   #doc[data-page="home"] [data-e="t-kxel"] { display:none; }
+  #doc[data-page="project:motion-graphics"] [data-e="mg-in-ra2p"] > section:nth-child(6) { display:none; }
+  #doc[data-page="project:motion-graphics"] [data-e="mg-in-ra2p"] > section:nth-child(7) { display:none; }
 }
 
 /* @hide t */
@@ -130,6 +132,8 @@
   #doc[data-page="home"] [data-e="label-hp1n"] { display:none; }
   #doc[data-page="home"] [data-e="label-hs1y"] { display:none; }
   #doc[data-page="home"] [data-e="t-3pyx"] { display:none; }
+  #doc[data-page="project:motion-graphics"] [data-e="mg-in-ra2p"] > section:nth-child(6) { display:none; }
+  #doc[data-page="project:motion-graphics"] [data-e="mg-in-ra2p"] > section:nth-child(7) { display:none; }
 }
 
 /* @hide p */
@@ -137,4 +141,6 @@
   #doc[data-page="home"] [data-e="label-hp1n"] { display:none; }
   #doc[data-page="home"] [data-e="label-hs1y"] { display:none; }
   #doc[data-page="home"] [data-e="t-3pyx"] { display:none; }
+  #doc[data-page="project:motion-graphics"] [data-e="mg-in-ra2p"] > section:nth-child(6) { display:none; }
+  #doc[data-page="project:motion-graphics"] [data-e="mg-in-ra2p"] > section:nth-child(7) { display:none; }
 }

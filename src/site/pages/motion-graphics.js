@@ -95,7 +95,7 @@ export function html() {
   return `
   <section data-e="plate-2jgh" class="plate mg" id="p0">
     <canvas class="mg-ground" aria-hidden="true"></canvas>
-    <div class="mg-in">
+    <div data-e="mg-in-ra2p" class="mg-in">
       <header class="mg-head">
         <h1 data-e="mg-h-7s8e" class="mg-h">experimental<br><em>motion graphics</em></h1>
         <p data-e="mg-lead-prta" class="mg-lead">Scenes made for mobile viewing experience.</p>
