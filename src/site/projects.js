@@ -91,7 +91,7 @@ export const PROJECTS = [
     slug: "usb-provisioning",
     n: "02",
     title: "Laser Processing",
-    sub: "batch engraving + encryption tooling · rcmp",
+    sub: "batch laser engraving files · rcmp",
     kind: "PYTHON · TYPESCRIPT · REACT",
     year: "2025",
     // ONE SENTENCE, WITH THE NUMBER IN IT.
@@ -101,7 +101,7 @@ export const PROJECTS = [
     // the job changed: not "what is this worth" but "what is this, and why is it
     // hard". The argument still lives on the sheet it opens.
     line: "Automatic serial population directly connected to company database. Outputs laser-engraving files for every new company device in British Columbia.",
-    skills: "PYTHON · TYPESCRIPT · REACT · WINDOWS STORAGE APIS · HUNGARIAN ASSIGNMENT",
+    skills: "PYTHON · TYPESCRIPT · REACT · ELECTRON · ZOD · JSON SCHEMA · HUNGARIAN ASSIGNMENT · PYTEST · VITEST",
     inkA: "#16305C",   // deep navy: the sky of this sheet
     ink: "#23262B",    // near-black
     inkName: "NAVY&nbsp;+&nbsp;BLACK",
