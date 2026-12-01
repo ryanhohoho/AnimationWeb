@@ -43,8 +43,7 @@ const code = (src) => `<pre class="dc-code" data-noswipe><code>${esc(src.trim())
 export function html(p) {
   const meta = [
     ["YEAR", "2026"],
-    ["ROLE", "Sole developer"],
-    ["FOR", "Dr. Celeste Leander's BIOL 342 lab, UBC"],
+    ["CONTEXT", "Counting Protists for UBC"],
     ["TOOLS", "Python  ·  libusb  ·  NumPy  ·  OpenCV"]
   ].map(([k, v]) => `
         <div><p class="t dim">${esc(k)}</p><p class="t body">${esc(v)}</p></div>`).join("");
@@ -55,7 +54,7 @@ export function html(p) {
       <h1 data-e="d-dc0" class="d sheet-h dc-title">Dino<em>Cam</em></h1>
       <div class="conf-meta">${meta}
       </div>
-      <p data-e="t-dc-lead" class="t body lead dc-lead">A macOS driver and capture app for the Dino-Lite microscope cameras used in a UBC biology lab. The official software stopped detecting the cameras on current MacBooks, leading me to port the camera's Linux kernel driver into a userspace driver and build a capture app around it. DinoCam is now the standard capture tool on the lab's MacBooks.</p>
+      <p data-e="t-dc-lead" class="t body lead dc-lead">A macOS driver and capture app for the Dino-Lite microscope cameras used in a UBC biology lab. When the official software stopped detecting the cameras on current MacBooks, I ported the camera's Linux kernel driver to a userspace driver and built a capture app around it. The lab now uses DinoCam as its standard capture tool on MacBooks.</p>
       <p class="t dc-links"><a class="link" href="${REPO}" target="_blank" rel="noopener noreferrer">Source on GitHub</a><span aria-hidden="true">·</span><a class="link" href="${GUIDE}" target="_blank" rel="noopener noreferrer">Lab guide</a></p>
       ${capture({ id: "dinocam-hero", ratio: "1.2500", alt: "A chain of diatom cells on the counting grid of a water sample, captured through the microscope with DinoCam.", e: "fig-dc-hero" })}
       <p class="t dim dc-cap">A diatom chain from one of the class's water samples, captured with DinoCam</p>
@@ -74,17 +73,17 @@ export function html(p) {
       <div class="dc-sec">
         <p class="t dim dc-k">01 · problem</p>
         <h2 class="d sm dc-h">incompatibility with current macos</h2>
-        <p class="t body dc-p">The lab photographs water samples through Dino-Lite AM423X cameras mounted in the microscope's eyepiece tube. On current macOS the official app (DinoXcope) stays on "Looking for a Dino-Lite..." indefinitely, as the camera depends on a legacy Sonix driver that current macOS no longer loads.</p>
-        <p class="t body dc-p">The camera also does not enumerate as a standard USB video class (UVC) webcam. It reports a vendor-specific interface instead, leaving Photo Booth, QuickTime and every webcam library on the Mac unable to detect it. Students had no way to capture their own samples on their own laptops.</p>
+        <p class="t body dc-p">The lab photographs water samples with Dino-Lite AM423X cameras mounted in the microscope's eyepiece tube. On current macOS, the official app (DinoXcope) never gets past "Looking for a Dino-Lite..." as the camera needs a legacy Sonix driver that macOS no longer loads.</p>
+        <p class="t body dc-p">The camera is also not a standard USB video class (UVC) webcam. Since it reports a vendor-specific interface, Photo Booth, QuickTime and webcam libraries on the Mac cannot detect it. Students had no way to capture their samples on their own laptops.</p>
       </div>
 
       <div class="dc-sec">
         <p class="t dim dc-k">02 · existing hardware</p>
         <h2 class="d sm dc-h">two chips + kernel driver</h2>
-        <p class="t body dc-p">The USB descriptors only gave a vendor and product id (a168:0614). I opened the device with libusb and read the image sensor's chip id register over the camera's internal I2C bus, which returned 0x143A (a Micron MT9M111). Together with the vendor id, this identified a Sonix SN9C20x bridge chip between the sensor and the USB port.</p>
-        <p class="t body dc-p">Linux already supports this exact pair in its gspca driver (sn9c20x.c). Instead of reverse engineering an undocumented protocol, I ported the parts this camera needs into a Python userspace driver running on macOS through libusb, with no kernel extension to install.</p>
+        <p class="t body dc-p">The USB descriptors only gave a vendor and product id (a168:0614). I opened the device with libusb and read the image sensor's chip id register over the camera's internal I2C bus, which returned 0x143A (a Micron MT9M111). From the sensor and the vendor id, I identified a Sonix SN9C20x bridge chip between the sensor and the USB port.</p>
+        <p class="t body dc-p">Linux already supports this exact pair in its gspca driver (sn9c20x.c). Instead of reverse engineering an undocumented protocol, I ported the parts this camera needs into a Python userspace driver that runs on macOS through libusb and needs no kernel extension.</p>
         <figure class="dc-fig" data-noswipe>${PATH_SVG}${PATH_SVG_N}<figcaption class="t dim dc-cap">Fig. 1 | Signal path. DinoCam talks to the SN9C20x bridge over USB, and to the MT9M111 sensor through the bridge's I2C register.</figcaption></figure>
-        <p class="t body dc-p">Bridge registers are read and written with vendor control transfers. Sensor registers are only reachable through the bridge, with each write sent as an 8-byte I2C row to bridge register 0x10C0 and the same register polled until the bridge reports an acknowledgement.</p>
+        <p class="t body dc-p">DinoCam reads and writes the bridge registers with vendor control transfers. The sensor registers can only be reached through the bridge. For each sensor write, DinoCam sends an 8-byte I2C row to bridge register 0x10C0 and polls the same register until the bridge acknowledges it.</p>
         ${code(`
 def i2c_w2(self, reg, val):
     self._i2c([I2C_INTF | (3 << 4), I2C_ADDR, reg, (val >> 8) & 0xFF, val & 0xFF, 0, 0, 0x10])
@@ -103,18 +102,18 @@ def _i2c(self, row):
       <div class="dc-sec">
         <p class="t dim dc-k">03 · readable output</p>
         <h2 class="d sm dc-h">isochronous frame assembly</h2>
-        <p class="t body dc-p">Video arrives over an isochronous endpoint as a constant stream of packets, about 8,000 per second. DinoCam keeps six transfers of 64 packets queued to keep the bus saturated, then assembles frames from the incoming packets.</p>
+        <p class="t body dc-p">The camera sends video over an isochronous endpoint as a constant stream of about 8,000 packets per second. DinoCam keeps six transfers of 64 packets queued so that the bus never sits idle, and builds each frame from the incoming packets.</p>
         <figure class="dc-fig" data-noswipe>${FRAME_SVG}${FRAME_SVG_N}<figcaption class="t dim dc-cap">Fig. 2 | Frame assembly. A header packet starts each frame, data packets fill one preallocated buffer, and the newest finished frame replaces the one in the queue.</figcaption></figure>
-        <p class="t body dc-p">At full resolution the bridge only sends raw Bayer data, where each pixel records one of red, green or blue, requiring demosaicing on the Mac. I rendered the same frame in all four possible Bayer orders, and only RG produced a white ruler on a white backlight.</p>
+        <p class="t body dc-p">At full resolution, the bridge only sends raw Bayer data (each pixel records only red, green or blue), so the Mac has to demosaic it. To find the Bayer order, I rendered the same frame in all four possible orders. Only RG gave a white ruler on a white backlight.</p>
         ${capture({ id: "dinocam-bayer", ratio: "1.2500", alt: "The same raw frame of a microscope ruler demosaiced in the four Bayer orders RG, BG, GR and GB. Only RG shows a neutral white background.", e: "fig-dc-bayer" })}
         <p class="t dim dc-cap">One raw frame demosaiced in all four Bayer orders, with RG as the correct order</p>
-        <p class="t body dc-p">At 640x480 the bridge can demosaic on-chip and send YUV at roughly twice the frame rate. Its YUV output turned out to be standard I420 split into 16x8 pixel tiles, which DinoCam reassembles using only array reshapes.</p>
+        <p class="t body dc-p">At 640x480, the bridge can demosaic on-chip and send YUV at roughly twice the frame rate. I found its YUV output was standard I420 split into 16x8 pixel tiles. DinoCam reassembles the tiles with array reshapes alone.</p>
       </div>
 
       <div class="dc-sec">
         <p class="t dim dc-k">04 · colour corruption</p>
         <h2 class="d sm dc-h">uninitialized gamma table</h2>
-        <p class="t body dc-p">The first full colour frames had every bright area turned flat purple or green. Changing the sensor's pixel clock register removed it on my MacBook, but the corruption returned on a second MacBook with a freshly plugged-in camera, meaning the clock change had only worked by coincidence.</p>
+        <p class="t body dc-p">In the first full colour frames, every bright area came out flat purple or green. Changing the sensor's pixel clock register removed it on my MacBook. However, the corruption came back on a second MacBook with a freshly plugged-in camera, which showed the clock change had only worked by coincidence.</p>
         <div class="dc-pair">
           <div>
             ${capture({ id: "dinocam-gamma", ratio: "1.2500", alt: "A microscope ruler on a white backlight where every bright stripe is a flat purple or green.", e: "fig-dc-gamma" })}
@@ -125,41 +124,41 @@ def _i2c(self, row):
             <p class="t dim dc-cap">Black lines on white after the fix, matching the eyepiece</p>
           </div>
         </div>
-        <p class="t body dc-p">The actual cause was the bridge's gamma table, a 17-point curve stored in its registers. The bridge applies this curve even to raw data, and the table holds uninitialized values after power-on, wrapping bright values around to dark ones. DinoCam now writes a linear curve into the table on every start.</p>
+        <p class="t body dc-p">The actual cause was the bridge's gamma table (a 17-point curve stored in its registers). The bridge applies this curve even to raw data. After power-on the table holds uninitialized values that wrap bright values around to dark ones. DinoCam now writes a linear curve into the table on every start.</p>
         ${code(`
 def set_gamma_linear(self):
     # straight line, so raw bayer values pass through unchanged
     self.reg_w(0x1190, bytes(min(255, 16 * i) for i in range(17)))`)}
-        <p class="t body dc-p">To verify the fix, I filled the table with inverted, zeroed and random curves before starting the camera. Every case recovered to the same picture, with a correlation of 0.998 against a clean start.</p>
+        <p class="t body dc-p">To test the fix, I filled the table with inverted, zeroed and random curves before starting the camera. In every case DinoCam recovered the same picture, with a correlation of 0.998 against a clean start.</p>
       </div>
 
       <div class="dc-sec">
         <p class="t dim dc-k">05 · accurate colour</p>
         <h2 class="d sm dc-h">auto exposure + gray world white balance</h2>
-        <p class="t body dc-p">The sensor's default auto exposure target left the picture much darker than the view through the eyepiece. DinoCam raises the target on start, and the + and - hotkeys adjust it. White balance uses the gray world method, scaling the red, green and blue channels until their averages match. The method assumes a neutral scene on average, which is why the lab guide has students set it on an empty, backlit slide (a view filled with green algae would otherwise be corrected towards grey).</p>
-        <p class="t body dc-p">The correction is applied through a per-channel lookup table instead of floating point maths on every pixel, reducing its cost from about 15 ms to 1.3 ms per frame.</p>
+        <p class="t body dc-p">With the sensor's default auto exposure target, the picture was much darker than the view through the eyepiece. DinoCam raises the target on start, and you can adjust it further with the + and - hotkeys. For white balance, I scale the red, green and blue channels until their averages match (the gray world method). Since this assumes the scene is neutral on average, the lab guide has students set it on an empty, backlit slide. A view full of green algae would otherwise get corrected towards grey.</p>
+        <p class="t body dc-p">I apply the correction with a per-channel lookup table instead of floating point maths on every pixel. This cut its cost from about 15 ms to 1.3 ms per frame.</p>
       </div>
 
       <div class="dc-sec">
         <p class="t dim dc-k">06 · performance</p>
         <h2 class="d sm dc-h">cpu usage from 42% to 21%</h2>
-        <p class="t body dc-p">The first working version used 42% of a CPU core and fell behind the camera. Profiling showed most of that time going to overhead outside the image pipeline.</p>
+        <p class="t body dc-p">The first working version used 42% of a CPU core and could not keep up with the camera. When I profiled it, most of the time was going to overhead outside the image pipeline.</p>
         <figure class="dc-fig" data-noswipe>${CPU_SVG}${CPU_SVG_N}<figcaption class="t dim dc-cap">Fig. 3 | CPU usage. a, CPU share of one core before and after each change, measured on an M2. b, Gray world white balance cost per 1280x1024 frame.</figcaption></figure>
         <ul class="conf-list dc-list">
-          <li class="t body">OpenCV's thread pool spinning between frames. Limiting it to one thread reduced the app from 34% to 22% alone.</li>
+          <li class="t body">OpenCV's thread pool spinning between frames. Limiting OpenCV to one thread brought the app from 34% to 22%.</li>
           <li class="t body">White balance through a lookup table, from 15 ms to 1.3 ms per frame.</li>
           <li class="t body">Zero-copy NumPy views over libusb's packet buffers, copying only packets that carry image data. USB thread usage dropped from 12% to 8%.</li>
           <li class="t body">Preview drawn at the window size instead of the sensor size, with a single-frame queue to prevent a backlog.</li>
         </ul>
-        <p class="t body dc-p">The full resolution frame rate of about 7 fps is the camera's own limit, leaving the CPU idle for most of each frame interval.</p>
+        <p class="t body dc-p">At full resolution, the camera itself limits the frame rate to about 7 fps. The CPU is now idle for most of each frame interval.</p>
       </div>
 
       <div class="dc-sec">
         <p class="t dim dc-k">07 · memory leak</p>
         <h2 class="d sm dc-h">objective-c autorelease pools</h2>
-        <p class="t body dc-p">On another MacBook the app grew to around 80 GB of memory in 20 minutes, until the system ran out. The cause was OpenCV's Cocoa window backend. Calls that ask for the window size create temporary Core Graphics objects that are only released when an Objective-C autorelease pool drains, leading to a memory leak of about 3 MB per call, or roughly 84 MB/s, since the Python main loop runs outside a Cocoa run loop that would drain the pool.</p>
+        <p class="t body dc-p">On another MacBook, the app grew to around 80 GB of memory in 20 minutes until the system ran out. I traced it to OpenCV's Cocoa window backend. Calls that ask for the window size create temporary Core Graphics objects that are only released when an Objective-C autorelease pool drains, leading to a memory leak of about 3 MB per call, or roughly 84 MB/s, since the Python main loop runs outside a Cocoa run loop that would drain the pool.</p>
         <figure class="dc-fig" data-noswipe>${MEM_SVG}${MEM_SVG_N}<figcaption class="t dim dc-cap">Fig. 4 | Resident memory over a 5-minute run, log scale. The fixed build was sampled every 30 s. The dashed line is the measured 84 MB/s leak rate of the build before the fix.</figcaption></figure>
-        <p class="t body dc-p">DinoCam now pushes and pops its own autorelease pool every frame through the Objective-C runtime (using ctypes), and only queries the window size twice per second. A five-minute run after the fix stayed flat between 63 and 77 MB.</p>
+        <p class="t body dc-p">DinoCam now pushes and pops its own autorelease pool every frame through the Objective-C runtime (using ctypes), and only queries the window size twice per second. After the fix, memory stayed between 63 and 77 MB over a five-minute run.</p>
         ${code(`
 _objc = ctypes.CDLL("/usr/lib/libobjc.A.dylib")
 _objc.objc_autoreleasePoolPush.restype = ctypes.c_void_p
@@ -176,13 +175,13 @@ while True:
         <p class="t dim dc-k">08 · packaging</p>
         <h2 class="d sm dc-h">self-contained bundle for macos 11+</h2>
         <p class="t body dc-p">The app needed to open on lab MacBooks with nothing installed. It ships as a self-contained PyInstaller bundle with its own Python, NumPy, OpenCV and libusb. The first build only opened on the newest macOS, as Homebrew's libusb and the current OpenCV wheels both target it. I checked the minimum OS version of every binary in the bundle with otool, swapped in a libusb build targeting macOS 11, and pinned OpenCV and NumPy to wheels tagged for macOS 11. The build script is now limited to those downloads so that all builds are identical on any Mac.</p>
-        <p class="t body dc-p">The repository has unit tests that run without a camera by replacing the USB layer with fakes and running the real code from the packet level up. GitHub Actions runs them on Apple silicon, builds the app, and checks that the built app launches and reports no connected camera.</p>
+        <p class="t body dc-p">The unit tests run without a camera by replacing the USB layer with fakes, leaving the real code to run from the packet level up. On every push, GitHub Actions runs the tests on Apple silicon, builds the app, and checks that it launches and reports no connected camera.</p>
       </div>
 
       <div class="dc-sec">
         <p class="t dim dc-k">09 · usability</p>
         <h2 class="d sm dc-h">single-window lab interface</h2>
-        <p class="t body dc-p">DinoCam is built for students in the middle of a lab, with a single window, every hotkey printed across the top, and no settings to configure.</p>
+        <p class="t body dc-p">I built DinoCam for students in the middle of a lab. It has a single window with every hotkey printed across the top and no settings to configure.</p>
         ${capture({ id: "dinocam-hud", ratio: "5.5130", alt: "The top of the DinoCam window: the picture size, frame rate, brightness and save folder, and a line listing the keys.", e: "fig-dc-hud" })}
         <ul class="conf-list dc-list">
           <li class="t body">Exposure and white balance set automatically on launch.</li>
