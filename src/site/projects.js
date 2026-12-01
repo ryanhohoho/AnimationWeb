@@ -123,6 +123,26 @@ export const PROJECTS = [
     ink: "#A07248",    // the chloroplasts
     inkName: "FIELD&nbsp;+&nbsp;OCHRE",
     inkWhy: "the counting field and a diatom's chloroplasts, read off one of the camera's own captures"
+  },
+  {
+    // live position tracking for hand counts on a counting chamber (../gridlock,
+    // github.com/ryanhohoho/gridlock). last in the list for the same reason as
+    // dinocam above, and shown right after it by its own order:0 line in
+    // edits.css
+    slug: "gridlock",
+    n: "06",
+    title: "gridlock",
+    sub: "live position tracking on counting chambers · open source",
+    kind: "PYTHON · OPENCV · NUMPY",
+    year: "2026",
+    line: "Tracks the microscope's position on a counting chamber by locking onto its ruled grid. Square labels, no double counts across views, and densities with exact intervals.",
+    skills: "PYTHON · NUMPY · OPENCV · PHASE CORRELATION · FOURIER ANALYSIS · POISSON STATISTICS · PYTEST · GITHUB ACTIONS",
+    // the map beside the live view: blue for what has been seen in focus,
+    // green for the squares counted (gridlock/overlay.py)
+    inkA: "#4476A8",   // seen
+    ink: "#287828",    // counted
+    inkName: "STEEL&nbsp;+&nbsp;GREEN",
+    inkWhy: "the two fills of the chamber map, seen in focus and counted"
   }
 ];
 
