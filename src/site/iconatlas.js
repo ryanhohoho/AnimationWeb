@@ -12,7 +12,7 @@ import ATLAS_URL from "../assets/media/icon-atlas.png?url";
 const URL_ = ATLAS_URL || null;
 
 export const hasIconAtlas = !!URL_;
-export const CELLS = ["usb-provisioning","motion-graphics","rcmp-encryption","iclicker","dinocam"];
+export const CELLS = ["usb-provisioning","motion-graphics","rcmp-encryption","iclicker","dinocam","gridlock"];
 export const CELL_PX = 128;
 export const COVER = 0.82;
 
@@ -21,6 +21,7 @@ import g1 from "../assets/media/glyph-motion-graphics.png?url";
 import g2 from "../assets/media/glyph-rcmp-encryption.png?url";
 import g3 from "../assets/media/glyph-iclicker.png?url";
 import g4 from "../assets/media/glyph-dinocam.png?url";
+import g5 from "../assets/media/glyph-gridlock.png?url";
 
 /** the glyph plates, by slug -- the white icon you see at rest, and the CSS mask
     that punches the hole in the card it sits on.
@@ -36,7 +37,8 @@ const GLYPHS = {
   "motion-graphics": g1,
   "rcmp-encryption": g2,
   "iclicker": g3,
-  "dinocam": g4
+  "dinocam": g4,
+  "gridlock": g5
 };
 export const glyphUrl = (slug) => GLYPHS[slug] || null;
 

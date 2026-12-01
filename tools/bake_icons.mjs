@@ -64,7 +64,9 @@ const CELLS = [
   { slug: "rcmp-encryption",  src: "tools/icons/icon-rcmp-encryption.png" },
   { slug: "iclicker",         src: "tools/icons/icon-iclicker.jpg" },
   // a microscope on the same pixel grid (tools/bake_microscope.mjs)
-  { slug: "dinocam",          src: "tools/icons/icon-dinocam.png" }
+  { slug: "dinocam",          src: "tools/icons/icon-dinocam.png" },
+  // a counting chamber's ruling on the same pixel grid (tools/bake_grid.mjs)
+  { slug: "gridlock",         src: "tools/icons/icon-gridlock.png" }
   // THERE IS NO "back" CELL ANY MORE. The back control was an arrow-shaped hole
   // and is now a disc of sky with a drawn arrow on top of it, because a hole
   // lives under the type and a control cannot. Nothing masks an arrow now, so
