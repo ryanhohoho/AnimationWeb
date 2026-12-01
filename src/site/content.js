@@ -106,6 +106,6 @@ export const ABOUT = {
   // plain words, by instruction: a sentence or two, not a grid of chips. Add
   // more lines to the list and each is its own paragraph.
   interests: [
-    "I love solving complex problems using clean, modular approaches. When I'm off the clock, I'm usually playing multiplayer strategy games, climbing at the nearest bouldering gym, or expanding my Pokemon card collection. I do my best work in collaborative teams that value a balance between innovation, fun, and continuous learning. :))"
+    "I love solving complex problems using clean, modular approaches. When I'm off the clock, you can find me playing multiplayer strategy games, climbing at the nearest bouldering gym, or expanding my Pokemon card collection. I do my best work in collaborative teams that value a balance between innovation, fun, and continuous learning. :))"
   ]
 };
